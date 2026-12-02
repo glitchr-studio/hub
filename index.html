@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge Hub — your Unity projects, editors, packages and licences in one free app</title>
+<meta name="description" content="Forge Hub is a free desktop app for macOS, Windows and Linux: every Unity project in one list, editors found and installed, new projects from templates, packages installed without opening Unity, licences kept.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:title" content="Forge Hub">
+<meta property="og:description" content="Your Unity projects, editors, packages and licences in one free app. macOS · Linux · Windows.">
+<meta property="og:image" content="assets/icon-256.png">
+<style>
+  :root {
+    --ground: #160204; --ground-hi: #4a0a0f; --ink: #f4f0ec; --dim: #c9b6b0;
+    --gold: #fdb52a; --gold-hi: #ffe9a0; --orange: #f46805; --line: rgba(255, 255, 255, 0.10);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(ellipse at 65% 20%, var(--ground-hi), var(--ground) 70%) fixed;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 56px 24px 72px; }
+  header { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .logo { width: 144px; height: 130px; image-rendering: pixelated; image-rendering: crisp-edges; flex: none; }
+  h1 { margin: 0; font-size: clamp(44px, 8vw, 72px); line-height: 1; letter-spacing: -0.02em; }
+  h1 .forge { background: linear-gradient(90deg, var(--gold-hi), var(--gold), var(--orange));
+              -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tagline { margin: 10px 0 0; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px;
+             background: linear-gradient(90deg, var(--gold-hi), var(--orange)); -webkit-background-clip: text;
+             background-clip: text; color: transparent; }
+  .lead { font-size: 19px; color: var(--ink); margin: 36px 0 28px; max-width: 46em; }
+  .downloads { border-top: 1px solid var(--line); padding-top: 28px; }
+  .downloads h2, section h2 { font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); margin: 0 0 16px; }
+  .version { color: var(--dim); font-size: 14px; margin: -8px 0 18px; }
+  .systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .system { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: rgba(0, 0, 0, 0.18); }
+  .system.mine { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+  .system h3 { margin: 0 0 10px; font-size: 17px; }
+  .system h3 small { color: var(--gold); font-weight: 600; font-size: 12px; margin-left: 6px; }
+  .system a { display: block; margin: 6px 0; color: var(--ink); text-decoration: none; padding: 9px 12px; border-radius: 9px;
+              background: rgba(255, 255, 255, 0.06); }
+  .system a:hover, .system a:focus-visible { background: linear-gradient(90deg, var(--gold), var(--orange)); color: #1b0606; outline: none; }
+  .system a .size { float: right; color: var(--dim); font-size: 13px; }
+  .system a:hover .size, .system a:focus-visible .size { color: #3a1208; }
+  .note { color: var(--dim); font-size: 14px; margin-top: 14px; }
+  .note a, footer a, section a { color: var(--gold); }
+  section { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 28px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 28px; margin: 0; padding: 0; list-style: none; }
+  .features li b { display: block; color: var(--gold); margin-bottom: 2px; }
+  .features li { color: var(--dim); }
+  code { background: rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 5px; font-size: 14px; color: var(--ink); }
+  footer { margin-top: 56px; color: var(--dim); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img class="logo" src="assets/logo.png" width="144" height="130" alt="Forge Hub: four gold nodes round a medallion with an anvil">
+    <div>
+      <h1><span class="forge">Forge</span> Hub</h1>
+      <p class="tagline">Free for macOS · Linux · Windows</p>
+    </div>
+  </header>
+
+  <p class="lead">Your Unity projects, editors, packages from every Forge store and their licences, in one free desktop app — beside Unity Hub or in its place.</p>
+
+  <div class="downloads" id="downloads">
+    <h2>Download</h2>
+    <p class="version" id="version">Looking for the latest release…</p>
+    <div class="systems" id="systems"></div>
+    <p class="note" id="note">Builds are not signed yet: on macOS, open the app with right-click ▸ Open the first time; on Windows, choose More info ▸ Run anyway.</p>
+  </div>
+
+  <section>
+    <h2>What it does</h2>
+    <ul class="features">
+      <li><b>Every project in one list</b>Unity Hub's projects, folders you add and folders it watches, filtered by name, tag and version, each with its picture.</li>
+      <li><b>Editors found and installed</b>Every Unity editor on the computer, and the versions your projects use that are missing, installed in one click.</li>
+      <li><b>New projects</b>From Glitch Art Studio's template or Unity's own, with the tools you choose already added.</li>
+      <li><b>Packages without opening Unity</b>Install, update or remove packages from Forge stores, UPM registries, Git and GitHub, written into the project's manifest.</li>
+      <li><b>Licences kept</b>Packages bought on a Forge store, their keys kept and checked, shared with Forge Store inside the editor.</li>
+      <li><b>From the Unity editor</b>The free <a href="https://github.com/glitchr-forge/unity-hub">Forge Hub package</a> opens the app from <code>Tools ▸ Forge Hub</code>.</li>
+    </ul>
+  </section>
+
+  <footer>Forge Hub by Glitch Art · <a href="https://github.com/glitchr-studio/hub/releases">All releases</a> · <a href="https://github.com/glitchr-forge/unity-hub">Unity package</a></footer>
+</main>
+<script>
+// The latest release of glitchr-studio/hub, its installers sorted by system; the visitor's own system first.
+const SYSTEMS = [
+  { id: "mac", name: "macOS", match: /\.dmg$/i, label: a => "Disk image (.dmg)" },
+  { id: "win", name: "Windows", match: /\.(exe|msi)$/i, label: a => /\.msi$/i.test(a) ? "Installer (.msi)" : "Setup (.exe)" },
+  { id: "linux", name: "Linux", match: /\.(AppImage|deb|rpm)$/i,
+    label: a => /\.AppImage$/i.test(a) ? "AppImage" : /\.deb$/i.test(a) ? "Debian, Ubuntu (.deb)" : "Fedora, openSUSE (.rpm)" },
+];
+const mine = /Mac/i.test(navigator.platform) || /Mac OS/i.test(navigator.userAgent) ? "mac"
+           : /Win/i.test(navigator.platform) ? "win" : /Linux|X11/i.test(navigator.userAgent) ? "linux" : null;
+const mb = n => (n / 1048576).toFixed(1) + " MB";
+const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); Object.assign(e, attrs); if (text) e.textContent = text; return e; };
+
+fetch("https://api.github.com/repos/glitchr-studio/hub/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(release => {
+    document.getElementById("version").textContent =
+      `Forge Hub ${release.tag_name.replace(/^v/, "")} · ${new Date(release.published_at).toLocaleDateString()}`;
+    const box = document.getElementById("systems");
+    const order = [...SYSTEMS].sort((a, b) => (b.id === mine) - (a.id === mine));
+    for (const s of order) {
+      const assets = release.assets.filter(a => s.match.test(a.name));
+      if (!assets.length) continue;
+      const card = el("div", { className: "system" + (s.id === mine ? " mine" : "") });
+      const h = el("h3", {}, s.name);
+      if (s.id === mine) h.appendChild(el("small", {}, "your system"));
+      card.appendChild(h);
+      for (const a of assets) {
+        const link = el("a", { href: a.browser_download_url }, s.label(a.name));
+        link.appendChild(el("span", { className: "size" }, mb(a.size)));
+        card.appendChild(link);
+      }
+      box.appendChild(card);
+    }
+    if (!box.children.length) throw "no installers";
+  })
+  .catch(() => {
+    document.getElementById("version").textContent = "The first release is on its way.";
+    const p = el("p", { className: "note" }, "No installer is published yet. Follow the ");
+    p.appendChild(el("a", { href: "https://github.com/glitchr-studio/hub/releases" }, "releases page"));
+    p.appendChild(document.createTextNode(" for the first one."));
+    document.getElementById("systems").replaceChildren(p);
+  });
+</script>
+</body>
+</html>
