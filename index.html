@@ -123,11 +123,15 @@ fetch("https://api.github.com/repos/glitchr-studio/hub/releases/latest", { heade
     }
     if (!box.children.length) throw "no installers";
   })
-  .catch(() => {
-    document.getElementById("version").textContent = "The first release is on its way.";
-    const p = el("p", { className: "note" }, "No installer is published yet. Follow the ");
-    p.appendChild(el("a", { href: "https://github.com/glitchr-studio/hub/releases" }, "releases page"));
-    p.appendChild(document.createTextNode(" for the first one."));
+  .catch(why => {
+    // 404: no release yet. Anything else (GitHub's limit of 60 anonymous calls an hour per address, a network error)
+    // says nothing about the release: the visitor gets the latest release's page, where the installers are listed.
+    const none = why === 404 || why === "no installers";
+    document.getElementById("version").textContent = none ? "The first release is on its way." : "";
+    const p = el("p", { className: "note" }, none ? "No installer is published yet. Follow the " : "Get the installers from the ");
+    p.appendChild(el("a", { href: "https://github.com/glitchr-studio/hub/releases" + (none ? "" : "/latest") },
+                     none ? "releases page" : "latest release"));
+    p.appendChild(document.createTextNode(none ? " for the first one." : " on GitHub."));
     document.getElementById("systems").replaceChildren(p);
   });
 </script>
